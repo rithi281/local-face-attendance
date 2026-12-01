@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceTrack AI | Attendance</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--line:#26334d;--text:#f4f7ff;--muted:#9ba9c3;--blue:#7c8cff;--cyan:#5de1d2;--green:#5ee0a0;--red:#ff818b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0%,#1a2850 0,transparent 30%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.sidebar{padding:28px 18px;border-right:1px solid var(--line);background:#0b1020d9;display:flex;flex-direction:column;gap:32px}.brand{display:flex;align-items:center;gap:12px;padding:0 10px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#5965dd);display:grid;place-items:center;font-size:21px}.brand strong{display:block;font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.nav-label{color:#6f7f9c;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.16em;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:7px}.nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--muted);padding:12px;border-radius:12px;font-size:13px;font-weight:650}.nav a:hover,.nav a.active{background:#202c49;color:#fff}.nav a.active{box-shadow:inset 3px 0 var(--blue)}.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;padding:15px;border:1px solid var(--line);background:#11192b;border-radius:16px}.sidebar-bottom strong{font-size:12px}.sidebar-bottom p{color:var(--muted);font-size:11px;line-height:1.6;margin:8px 0 0}.online-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px}
+main{padding:30px clamp(18px,4vw,50px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}.crumb{color:var(--muted);font-size:12px}.back{color:#b5c0ff;text-decoration:none;font-size:12px}.back:hover{color:white}.heading{margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:800}.heading h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.04em;margin:11px 0}.heading p{color:var(--muted);line-height:1.75;margin:0;max-width:720px;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,#172238,#11192b);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,25px)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.panel-title{display:flex;align-items:center;gap:12px}.panel-icon{width:42px;height:42px;border-radius:13px;background:#293657;display:grid;place-items:center;font-size:20px}.panel-head h2{font-size:15px;margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.live-pill{border:1px solid #31504f;background:#102a31;color:#9cf3df;border-radius:99px;padding:8px 10px;font-size:10px;white-space:nowrap}.stage{position:relative;overflow:hidden;border:1px solid #34415d;border-radius:17px;background:#050811;min-height:260px}.stage video{display:block;width:100%;max-height:620px;object-fit:cover;transform:scaleX(-1);min-height:260px}.stage canvas.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1)}.stage-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;color:#7f8eaa;pointer-events:none}.stage-placeholder span{font-size:38px;display:block;margin-bottom:12px}.stage-placeholder strong{display:block;color:#d5def0;font-size:13px}.stage-placeholder small{display:block;font-size:11px;margin-top:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}button.primary{background:linear-gradient(135deg,#8995ff,#6674f0);color:white;box-shadow:0 8px 22px #6674f033}button.secondary{background:#25324c;color:#d9e1f5;border:1px solid #354361}button:disabled{opacity:.45;cursor:not-allowed}
+#status{margin-top:16px;padding:13px 14px;border-radius:12px;background:#101d35;border:1px solid #293d62;color:#b8c6ff;font-size:12px;line-height:1.6}#results{margin-top:13px;color:#9ba9c3;font-size:12px;line-height:1.8;overflow-wrap:anywhere}.side-panel{margin-bottom:18px}.side-panel h3{font-size:13px;margin:0 0 14px}.state-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #26334d;font-size:12px}.state-row:last-child{border-bottom:0}.state-row span{color:var(--muted)}.state-row strong{font-size:11px;color:#dce4ff}.guide{padding:15px;background:#10182a;border:1px solid #2c3a55;border-radius:14px;color:var(--muted);font-size:11px;line-height:1.8}.guide strong{display:block;color:#dce4ff;margin-bottom:6px;font-size:12px}.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:#72819d;font-size:11px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:16px;border-right:0;border-bottom:1px solid var(--line);gap:16px;display:block}.brand{padding:0;margin-bottom:16px}.nav-label,.sidebar-bottom{display:none}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav a{justify-content:center;padding:10px 6px;font-size:11px;gap:6px}.nav-icon{width:auto}.layout{grid-template-columns:1fr}.topbar{margin-bottom:24px}main{padding-top:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">◉</div><div><strong>FaceTrack AI</strong><small>LOCAL ATTENDANCE</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <a href="/"><span class="nav-icon">▦</span>Dashboard</a>
+    <a href="/register_page"><span class="nav-icon">＋</span>Register face</a>
+    <a class="active" href="/recognize_page"><span class="nav-icon">◎</span>Attendance</a>
+  </nav></div>
+  <div class="sidebar-bottom"><strong><span class="online-dot"></span>Local system</strong><p>Recognized attendance is recorded locally in attendance.csv.</p></div>
+</aside>
+<main>
+  <div class="topbar"><div class="crumb">Workspace / Live attendance</div><a class="back" href="/">← Back to dashboard</a></div>
+  <header class="heading"><div class="eyebrow">Live face recognition</div><h1>Mark attendance</h1><p>Start the camera to match detected faces against your local registrations. Recognized employees are recorded in <code>attendance.csv</code>.</p></header>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><div class="panel-title"><div class="panel-icon">◎</div><div><h2>Live camera</h2><p>Face detection and matching preview</p></div></div><span class="live-pill"><span class="online-dot"></span>LOCAL AI</span></div>
+      <div class="stage"><video id="video" autoplay playsinline muted></video><canvas id="overlay" class="overlay"></canvas><div class="stage-placeholder" id="placeholder"><div><span>◎</span><strong>Camera is waiting to start</strong><small>Press “Start camera” to begin face scanning</small></div></div></div>
+      <div class="actions"><button id="startBtn" class="primary">Start camera</button><button id="stopBtn" class="secondary" disabled>Stop camera</button></div>
+      <div id="status" role="status">Camera stopped. Start the camera when you are ready.</div><div id="results"></div>
+      <canvas id="capture" hidden></canvas>
+    </section>
+    <aside>
+      <section class="panel side-panel"><div class="panel-head"><div class="panel-title"><div class="panel-icon">⌁</div><div><h2>Recognition status</h2><p>Current session</p></div></div></div>
+        <div class="state-row"><span>Camera</span><strong id="cameraState">Stopped</strong></div>
+        <div class="state-row"><span>Recognition</span><strong id="recognitionState">Standby</strong></div>
+        <div class="state-row"><span>Attendance file</span><strong>attendance.csv</strong></div>
+      </section>
+      <section class="panel"><h3>Tips for best results</h3><div class="guide"><strong>Keep faces clear</strong>Use good lighting, face the camera, and avoid covering facial features. Employees must be registered before they can be recognized.</div></section>
+    </aside>
+  </div>
+  <footer class="footer">FaceTrack AI · Local live attendance</footer>
+</main>
+</div>
+<script>
+const video=document.getElementById('video'), overlay=document.getElementById('overlay');
+const capture=document.getElementById('capture'), ctx=overlay.getContext('2d');
+const startBtn=document.getElementById('startBtn'), stopBtn=document.getElementById('stopBtn');
+const statusBox=document.getElementById('status'), resultsBox=document.getElementById('results');
+const placeholder=document.getElementById('placeholder'), cameraState=document.getElementById('cameraState'), recognitionState=document.getElementById('recognitionState');
+let stream=null, timer=null, busy=false;
+function status(text){statusBox.textContent=text;}
+async function scan(){
+ if(!stream||busy||!video.videoWidth)return;
+ busy=true;
+ try{
+  capture.width=video.videoWidth;capture.height=video.videoHeight;
+  capture.getContext('2d').drawImage(video,0,0,capture.width,capture.height);
+  const blob=await new Promise(resolve=>capture.toBlob(resolve,'image/jpeg',0.82));
+  if(!blob)return;
+  const form=new FormData();form.append('frame',blob,'frame.jpg');
+  const response=await fetch('/recognition_feed',{method:'POST',body:form});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Recognition request failed.');
+  overlay.width=capture.width;overlay.height=capture.height;
+  ctx.clearRect(0,0,overlay.width,overlay.height);
+  const lines=[];
+  for(const face of (data.faces||[])){
+   const {top,right,bottom,left,name,message,similarity}=face;
+   const known=name!=='Unknown', color=known?'#5ee0a0':'#ff818b';
+   ctx.strokeStyle=color;ctx.lineWidth=Math.max(3,overlay.width/400);
+   ctx.strokeRect(left,top,right-left,bottom-top);
+   const label=known?`${name}${Number.isFinite(Number(similarity))?' ('+Number(similarity).toFixed(2)+')':''}`:'Unknown face';
+   ctx.font=`${Math.max(16,overlay.width/55)}px Arial`;
+   const labelY=top>30?top-10:bottom+25;
+   ctx.fillStyle=color;ctx.fillText(label,left,Math.min(overlay.height-5,labelY));
+   lines.push(`${name||'Unknown'}${message?': '+message:''}`);
+  }
+  resultsBox.textContent=lines.length?lines.join(' • '):'No face detected yet.';
+  status(lines.length?'Scanning for registered faces…':'Camera is running. Looking for a face…');
+  recognitionState.textContent=lines.length?'Scanning':'Searching';
+ }catch(e){status(e.message||'Recognition failed.');recognitionState.textContent='Error';}
+ finally{busy=false;}
+}
+startBtn.addEventListener('click',async()=>{
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+  video.srcObject=stream;placeholder.hidden=true;startBtn.disabled=true;stopBtn.disabled=false;
+  status('Camera running. Looking for a face…');cameraState.textContent='Running';recognitionState.textContent='Searching';
+  timer=setInterval(scan,900);scan();
+ }catch(e){status('Could not access camera. Allow camera permission and try again.');cameraState.textContent='Permission needed';}
+});
+stopBtn.addEventListener('click',()=>{
+ if(timer)clearInterval(timer);timer=null;
+ if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
+ ctx.clearRect(0,0,overlay.width,overlay.height);placeholder.hidden=false;startBtn.disabled=false;stopBtn.disabled=true;
+ cameraState.textContent='Stopped';recognitionState.textContent='Standby';status('Camera stopped.');
+});
+window.addEventListener('beforeunload',()=>{if(timer)clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());});
+</script>
+</body></html>

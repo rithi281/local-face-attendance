@@ -1,0 +1,18 @@
+# Local biometric and attendance data
+encodings.json
+attendance.csv
+server_debug.log
+
+# Model files
+*.pt
+*.onnx
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/

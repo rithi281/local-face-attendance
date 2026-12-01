@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Attendance | Dashboard</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#26334d;--text:#f4f7ff;--muted:#9ba9c3;--blue:#7c8cff;--cyan:#5de1d2;--green:#5ee0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#1a2850 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.sidebar{padding:28px 18px;border-right:1px solid var(--line);background:#0b1020d9;display:flex;flex-direction:column;gap:32px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#5965dd);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 24px #626ff544}.brand strong{display:block;font-size:15px;letter-spacing:.01em}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.nav-label{color:#6f7f9c;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.16em;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:7px}.nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--muted);padding:12px;border-radius:12px;font-size:13px;font-weight:650;transition:.2s}.nav a:hover,.nav a.active{background:#202c49;color:#fff}.nav a.active{box-shadow:inset 3px 0 var(--blue)}.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;padding:15px;border:1px solid var(--line);background:#11192b;border-radius:16px}.online-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 12px #5ee0a077}.sidebar-bottom strong{font-size:12px}.sidebar-bottom p{color:var(--muted);font-size:11px;line-height:1.6;margin:8px 0 0}
+main{padding:34px clamp(20px,4vw,54px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:36px}.crumb{color:var(--muted);font-size:12px}.profile{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.avatar{height:35px;width:35px;border-radius:12px;background:#293858;display:grid;place-items:center;color:#dce4ff;font-weight:800}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:800}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}.hero h1{font-size:clamp(32px,4vw,49px);letter-spacing:-.045em;line-height:1.06;margin:12px 0}.hero p{color:var(--muted);line-height:1.75;max-width:620px;margin:0}.hero-tag{border:1px solid #31504f;background:#102a31;color:#9cf3df;border-radius:99px;padding:10px 14px;font-size:12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px 0}.stat{padding:20px;background:linear-gradient(145deg,#172238,#11192b);border:1px solid var(--line);border-radius:18px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:11px;background:#263454;display:grid;place-items:center;font-size:16px}.stat-value{font-size:29px;font-weight:800;letter-spacing:-.04em;margin-top:17px}.stat-note{font-size:11px;color:#8292af;margin-top:5px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:38px 0 16px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.action-card{position:relative;overflow:hidden;text-decoration:none;color:inherit;padding:25px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#18243b,#11192b);min-height:220px;transition:transform .2s,border-color .2s}.action-card:hover{transform:translateY(-4px);border-color:#6878e9}.action-card:after{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-80px;border-radius:50%;background:#7c8cff12}.action-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#293657;font-size:23px}.action-card h3{font-size:19px;margin:22px 0 8px}.action-card p{color:var(--muted);font-size:13px;line-height:1.7;max-width:360px;margin:0}.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:20px;color:#aebaff;font-size:12px;font-weight:750}.arrow{font-size:20px}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:36px;color:#72819d;font-size:11px}
+@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{padding:16px;border-right:0;border-bottom:1px solid var(--line);gap:16px}.brand{padding:0}.nav-label,.sidebar-bottom{display:none}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav a{justify-content:center;padding:10px 6px;font-size:11px;gap:6px}.nav-icon{width:auto}.sidebar{display:block}.brand{margin-bottom:16px}.stats{grid-template-columns:1fr}.actions-grid{grid-template-columns:1fr}main{padding-top:25px}.topbar{margin-bottom:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">◉</div><div><strong>FaceTrack AI</strong><small>LOCAL ATTENDANCE</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <a class="active" href="/"><span class="nav-icon">▦</span>Dashboard</a>
+    <a href="/register_page"><span class="nav-icon">＋</span>Register face</a>
+    <a href="/recognize_page"><span class="nav-icon">◎</span>Attendance</a>
+  </nav></div>
+  <div class="sidebar-bottom"><strong><span class="online-dot"></span>Local system</strong><p>Face data and attendance records are stored on this computer.</p></div>
+</aside>
+<main>
+  <div class="topbar"><div class="crumb">Workspace / Dashboard</div><div class="profile"><div class="avatar">AI</div><span>Attendance workspace</span></div></div>
+  <section class="hero"><div><div class="eyebrow">Smart attendance · Local AI</div><h1>Attendance,<br>made effortless.</h1><p>Register employee faces once, then use live face recognition to mark attendance. Your face embeddings and attendance records remain in local files.</p></div><div class="hero-tag"><span class="online-dot"></span>Local-first system</div></section>
+  <section class="stats" aria-label="System overview">
+    <div class="stat"><div class="stat-top"><span>Registered faces</span><div class="stat-icon">♙</div></div><div class="stat-value">{{ registered_count }}</div><div class="stat-note">Saved in encodings.json</div></div>
+    <div class="stat"><div class="stat-top"><span>Attendance storage</span><div class="stat-icon">▤</div></div><div class="stat-value" style="font-size:23px">CSV file</div><div class="stat-note">attendance.csv · stored locally</div></div>
+    <div class="stat"><div class="stat-top"><span>Recognition engine</span><div class="stat-icon">✧</div></div><div class="stat-value" style="font-size:23px">ArcFace + YOLO</div><div class="stat-note">Local face detection and matching</div></div>
+  </section>
+  <div class="section-head"><h2>Quick actions</h2><span>Choose what you want to do</span></div>
+  <section class="actions-grid">
+    <a class="action-card" href="/register_page"><div class="action-icon">＋</div><h3>Register an employee</h3><p>Add an employee's name and capture a clear face image to create a local face embedding.</p><div class="card-bottom"><span>Start registration</span><span class="arrow">↗</span></div></a>
+    <a class="action-card" href="/recognize_page"><div class="action-icon">◎</div><h3>Mark attendance</h3><p>Open the live camera, recognize registered employees, and record attendance for the day.</p><div class="card-bottom"><span>Open live recognition</span><span class="arrow">↗</span></div></a>
+  </section>
+  <footer class="footer"><span>FaceTrack AI · Local attendance workspace</span><span>Files: encodings.json · attendance.csv</span></footer>
+</main>
+</div>
+</body></html>
